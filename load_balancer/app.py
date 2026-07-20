@@ -1,6 +1,9 @@
+import uuid
+
 from flask import Flask, jsonify
 from consistent_hash import ConsistentHash
 import requests
+import uuid
 
 app = Flask(__name__)
 
@@ -21,13 +24,28 @@ SERVER_URLS = {
 @app.route("/home")
 def home():
 
-    request_id = "Request1"
-
+    request_id = str(uuid.uuid4())
     server = ring.get_server(request_id)
+    
+    print(f"Request ID: {request_id}")
+    print(f"Forwarding to: {server}")
 
     response = requests.get(f"{SERVER_URLS[server]}/home")
 
     return jsonify(response.json())
+
+@app.route("/rep")
+def replicas():
+
+    servers = ring.get_servers()
+
+    return jsonify({
+        "message": {
+            "N": len(servers),
+            "replicas": servers
+        },
+        "status": "successful"
+    })
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)

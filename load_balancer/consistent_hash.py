@@ -47,7 +47,11 @@ class ConsistentHash:
         if index == len(self.sorted_slots):
          index = 0
 
-         return self.ring[self.sorted_slots[index]]
+        return self.ring[self.sorted_slots[index]]
+    
+     def get_servers(self):
+    #Returns a list of unique servers currently in the hash ring.
+      return list(set(self.ring.values()))
 
 if __name__ == "__main__":
 
