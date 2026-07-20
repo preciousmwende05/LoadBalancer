@@ -104,6 +104,7 @@ def add_server():
         "message": f"{server_name} added successfully",
         "status": "successful"
     }), 201
+    
 
 @app.route("/rm", methods=["POST"])
 def remove_server():
