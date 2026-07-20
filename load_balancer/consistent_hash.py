@@ -52,6 +52,17 @@ class ConsistentHash:
      def get_servers(self):
     #Returns a list of unique servers currently in the hash ring.
       return list(set(self.ring.values()))
+  
+     def remove_server(self, server_name):
+    #Removes a server and all its virtual nodes from the hash ring.
+
+      for i in range(self.virtual_nodes):
+        virtual_server = f"{server_name}#{i}"
+        slot = self.hash_value(virtual_server)
+
+        if slot in self.ring:
+            del self.ring[slot]
+            self.sorted_slots.remove(slot)
 
 if __name__ == "__main__":
 
